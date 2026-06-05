@@ -1,27 +1,22 @@
 # Parallel Image Processing Benchmark
-# Parallel Image Processing Benchmark
-
-<p align="center">
-  <img src="./images/logo.png" width="200">
-</p>
 
 <h4 align="center">Final Project - IFB206 Komputasi Paralel & Sistem Terdistribusi</h4>
 
 ## Overview
 
-Parallel Image Processing Benchmark is a project developed to evaluate the performance improvement achieved through parallel computing techniques. The system compares sequential and parallel image processing execution using Python Multiprocessing.
+Parallel Image Processing Benchmark is a project developed to evaluate the performance of parallel computing techniques in digital image processing. The project compares sequential and parallel grayscale conversion using Python Multiprocessing.
 
-The main objective is to demonstrate how workload decomposition and concurrent execution can significantly reduce processing time while maintaining output correctness.
+The objective is to analyze how task decomposition and concurrent execution affect processing performance and to understand the impact of multiprocessing overhead on small computational workloads.
 
 ---
 
 ## Objectives
 
-* Implement image processing using sequential execution.
-* Implement image processing using parallel execution.
-* Measure execution time for both approaches.
+* Implement grayscale image processing sequentially.
+* Implement grayscale image processing using multiprocessing.
+* Measure execution time for both methods.
 * Calculate speedup and efficiency.
-* Analyze the impact of parallel computing on performance.
+* Analyze the effectiveness of parallel computing.
 
 ---
 
@@ -41,32 +36,33 @@ The main objective is to demonstrate how workload decomposition and concurrent e
       └──────────────────┼──────────────────┘
                          │
                          ▼
-                  Worker 4 Process
+                    Worker 4
                          │
                          ▼
-                  Result Aggregation
+                 Result Aggregation
                          │
                          ▼
-                   Output Image
+                  Grayscale Output
 ```
 
-The image is divided into multiple partitions and processed simultaneously by multiple CPU cores using Python's multiprocessing module.
+The input image is divided into four equal partitions. Each partition is processed independently by a worker process. The results are then combined into a single grayscale image.
 
 ---
 
 ## Parallel Computing Concept
 
-The project applies Data Parallelism, where the same operation is executed on different partitions of data concurrently.
+This project applies Data Parallelism.
 
 Workflow:
 
-1. Load image.
+1. Load input image.
 2. Split image into four partitions.
-3. Assign each partition to a worker process.
-4. Execute image processing concurrently.
-5. Merge processed partitions.
-6. Save final output image.
-7. Compare execution time.
+3. Execute grayscale conversion sequentially.
+4. Execute grayscale conversion in parallel using four worker processes.
+5. Measure execution time.
+6. Calculate speedup and efficiency.
+7. Merge processed image partitions.
+8. Save output image.
 
 ---
 
@@ -74,23 +70,11 @@ Workflow:
 
 ### Speedup
 
-S = Tseq / Tpar
-
-Where:
-
-* S = Speedup
-* Tseq = Sequential Execution Time
-* Tpar = Parallel Execution Time
+Speedup = Sequential Time / Parallel Time
 
 ### Efficiency
 
-E = (S / P) × 100%
-
-Where:
-
-* E = Efficiency
-* S = Speedup
-* P = Number of Processors
+Efficiency = (Speedup / Number of Processes) × 100%
 
 ---
 
@@ -111,10 +95,10 @@ Where:
 ```text
 Parallel_Image_Processing_Benchmark
 │
-├── SRC
+├── src
 │   └── main.py
 │
-├── BRZIKO.jpg
+├── citylight.jpg
 ├── hasil_grayscale.jpg
 ├── README.md
 └── requirements.txt
@@ -127,7 +111,7 @@ Parallel_Image_Processing_Benchmark
 Clone repository:
 
 ```bash
-git clone https://github.com/yourusername/Parallel_Image_Processing_Benchmark.git
+git clone https://github.com/raka-p/Parallel_Image_Processing_Benchmark.git
 ```
 
 Enter project directory:
@@ -146,67 +130,75 @@ pip install -r requirements.txt
 
 ## Running the Project
 
-Execute:
-
 ```bash
 python src/main.py
 ```
 
-Program output example:
-
-```text
-Sequential Time : 0.0 seconds
-Parallel Time   : 0.8926360607147217 seconds
-Speedup         : 0.0 second
-```
-
 ---
 
-## Experimental Results
-
-| Method            | Execution Time (s) |
-| ----------------- | ------------------ |
-| Sequential        | 0.0               |
-| Parallel (4 Core) | 0.8926360607147217 |
-
-Calculated Speedup:
+## Benchmark Result
 
 ```text
-Speedup = 0.0
+Sequential Time : 0.005298 detik
+Parallel Time   : 0.745725 detik
+Speedup         : 0.01x
+Efficiency      : 0.18%
 ```
-
-This result indicates that parallel execution significantly reduces processing time compared to sequential execution.
 
 ---
 
 ## Performance Analysis
 
-The experiment demonstrates that dividing image processing tasks among multiple CPU cores can improve computational performance.
+The experimental result shows that parallel execution is slower than sequential execution.
 
-Factors affecting performance include:
+This behavior occurs because grayscale conversion is a lightweight operation, while multiprocessing introduces process creation and communication overhead. As a result, the overhead exceeds the computational workload.
 
-* Number of CPU cores.
-* Image size.
-* Process communication overhead.
-* Memory bandwidth.
+This experiment demonstrates an important concept in parallel computing:
+
+> Parallel computing does not always improve performance. For small workloads, process management overhead can outweigh the benefits of parallel execution.
+
+Factors affecting performance:
+
+* Number of CPU cores
+* Image resolution
+* Process creation overhead
+* Memory bandwidth
+* Task complexity
+
+---
+
+## Input and Output
+
+### Input Image
+
+citylight.jpg
+
+### Output Image
+
+hasil_grayscale.jpg
+
+The output image is generated by combining grayscale results from all worker processes.
 
 ---
 
 ## Future Development
 
-Potential improvements include:
+Potential improvements:
 
-* Distributed processing using socket programming.
-* MPI implementation.
-* Real-time image processing.
-* Web-based monitoring dashboard.
-* Dynamic load balancing.
+* Use higher resolution images (4K or 8K).
+* Apply computationally intensive filters such as Gaussian Blur.
+* Implement edge detection algorithms.
+* Develop distributed processing using sockets.
+* Implement MPI-based parallel computing.
+* Add benchmark visualization and performance charts.
 
 ---
 
 ## Conclusion
 
-This project successfully demonstrates the effectiveness of parallel computing in image processing tasks. By leveraging multiprocessing techniques, execution time can be significantly reduced while preserving output quality.
+This project successfully implements parallel image processing using Python Multiprocessing. Although the parallel version does not outperform the sequential version in this experiment, the result highlights the importance of workload size and process overhead in parallel computing systems.
+
+The project demonstrates key concepts of task decomposition, concurrent execution, performance measurement, speedup, and efficiency analysis.
 
 ---
 
@@ -216,6 +208,6 @@ Raka Muhammad Fachrurrazi
 
 Final Project
 
-Komputasi Paralel & Sistem Terdistribusi
+IFB206 Komputasi Paralel & Sistem Terdistribusi
 
 Institut Teknologi Nasional Bandung
